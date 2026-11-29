@@ -1,0 +1,107 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    11/28/2026  22:09:25  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE .\Objects\LED_Using_Timer_Interrupt.obj TO .\Objects\LED_Using_Timer_Interrupt PRINT (.\List
+>> ings\LED_Using_Timer_Interrupt.m51)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\LED_Using_Timer_Interrupt.obj (LED_USING_TIMER_INTERRUPT)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C_STARTUP)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C_INIT)
+
+
+LINK MAP OF MODULE:  .\Objects\LED_Using_Timer_Interrupt (LED_USING_TIMER_INTERRUPT)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0002H     UNIT         ?DT?LED_USING_TIMER_INTERRUPT
+            IDATA   000AH     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     0008H                  *** GAP ***
+            CODE    000BH     0003H     ABSOLUTE     
+                    000EH     07F2H                  *** GAP ***
+            CODE    0800H     008CH     UNIT         ?C_C51STARTUP
+            CODE    088CH     0028H     UNIT         ?PR?TIMER0_ISR?LED_USING_TIMER_INTERRUPT
+            CODE    08B4H     0013H     UNIT         ?PR?MAIN?LED_USING_TIMER_INTERRUPT
+            CODE    08C7H     0005H     UNIT         ?C_INITSEG
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\LED_Using_Timer_Interrupt (LED_USING_TIMER_INTERRUPT)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+?C_C51STARTUP
+  +--> ?PR?MAIN?LED_USING_TIMER_INTERRUPT
+  +--> ?C_INITSEG
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\LED_Using_Timer_Interrupt (LED_USING_TIMER_INTERRUPT)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        LED_USING_TIMER_INTERRUPT
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  C:088CH         PUBLIC        Timer0_ISR
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  11/28/2026  22:09:25  PAGE 2
+
+
+  B:00A8H.7       PUBLIC        EA
+  C:08B4H         PUBLIC        main
+  D:0008H         PUBLIC        count
+  D:0089H         PUBLIC        TMOD
+  B:00A8H.1       PUBLIC        ET0
+  D:008CH         PUBLIC        TH0
+  D:008AH         PUBLIC        TL0
+  B:0090H.0       PUBLIC        LED
+  B:0088H.4       PUBLIC        TR0
+  -------         PROC          TIMER0_ISR
+  C:088CH         LINE#         6
+  C:0890H         LINE#         8
+  C:0893H         LINE#         9
+  C:0896H         LINE#         11
+  C:089EH         LINE#         12
+  C:08A7H         LINE#         13
+  C:08A7H         LINE#         14
+  C:08A9H         LINE#         15
+  C:08AFH         LINE#         16
+  C:08AFH         LINE#         17
+  -------         ENDPROC       TIMER0_ISR
+  -------         PROC          MAIN
+  C:08B4H         LINE#         19
+  C:08B4H         LINE#         20
+  C:08B4H         LINE#         21
+  C:08B6H         LINE#         22
+  C:08B9H         LINE#         24
+  C:08BCH         LINE#         25
+  C:08BFH         LINE#         27
+  C:08C1H         LINE#         28
+  C:08C3H         LINE#         30
+  C:08C5H         LINE#         32
+  C:08C5H         LINE#         33
+  C:08C5H         LINE#         36
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        LED_USING_TIMER_INTERRUPT
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0042H BYTE ( 3%) *
+******************************************************************************
+
+Program Size: data=11.0 xdata=0 code=210
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)
