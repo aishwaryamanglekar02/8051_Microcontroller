@@ -1,0 +1,88 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    11/30/2026  23:51:25  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE .\Objects\External_Interrupt_INT0.obj TO .\Objects\External_Interrupt_INT0 PRINT (.\Listings
+>> \External_Interrupt_INT0.m51)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\External_Interrupt_INT0.obj (EXTERNAL_INTERRUPT_INT0)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C_STARTUP)
+
+
+LINK MAP OF MODULE:  .\Objects\External_Interrupt_INT0 (EXTERNAL_INTERRUPT_INT0)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            IDATA   0008H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+            CODE    0003H     0003H     ABSOLUTE     
+                    0006H     07FAH                  *** GAP ***
+            CODE    0800H     000CH     UNIT         ?C_C51STARTUP
+            CODE    080CH     000AH     UNIT         ?PR?MAIN?EXTERNAL_INTERRUPT_INT0
+            CODE    0816H     0003H     UNIT         ?PR?EXTERNAL_INTERRUPT0?EXTERNAL_INTERRUPT_INT0
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\External_Interrupt_INT0 (EXTERNAL_INTERRUPT_INT0)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+?C_C51STARTUP
+  +--> ?PR?MAIN?EXTERNAL_INTERRUPT_INT0
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\External_Interrupt_INT0 (EXTERNAL_INTERRUPT_INT0)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        EXTERNAL_INTERRUPT_INT0
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  B:00A8H.7       PUBLIC        EA
+  C:080CH         PUBLIC        main
+  B:00A8H.0       PUBLIC        EX0
+  B:0088H.0       PUBLIC        IT0
+  B:0090H.0       PUBLIC        LED
+  C:0816H         PUBLIC        external_interrupt0
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  11/30/2026  23:51:25  PAGE 2
+
+
+  -------         PROC          EXTERNAL_INTERRUPT0
+  C:0816H         LINE#         6
+  C:0816H         LINE#         8
+  C:0818H         LINE#         9
+  -------         ENDPROC       EXTERNAL_INTERRUPT0
+  -------         PROC          MAIN
+  C:080CH         LINE#         11
+  C:080CH         LINE#         12
+  C:080CH         LINE#         13
+  C:080EH         LINE#         15
+  C:0810H         LINE#         17
+  C:0812H         LINE#         19
+  C:0814H         LINE#         21
+  C:0814H         LINE#         22
+  C:0814H         LINE#         24
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        EXTERNAL_INTERRUPT_INT0
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0010H BYTE ( 0%) *
+******************************************************************************
+
+Program Size: data=9.0 xdata=0 code=31
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)
