@@ -1,0 +1,172 @@
+C51 COMPILER V9.60.7.0   DIGITAL_STOPWATCH                                                 12/01/2026 01:42:42 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE DIGITAL_STOPWATCH
+OBJECT MODULE PLACED IN .\Objects\Digital_Stopwatch.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE Digital_Stopwatch.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\
+                    -Listings\Digital_Stopwatch.lst) TABS(2) OBJECT(.\Objects\Digital_Stopwatch.obj)
+
+line level    source
+
+   1          
+   2          #include <reg51.h>
+   3          
+   4          #define LCD P2
+   5          
+   6          sbit RS = P2^0;
+   7          sbit EN = P2^1;
+   8          
+   9          sbit START = P3^0;
+  10          sbit STOP  = P3^1;
+  11          sbit RESET = P3^5;
+  12          
+  13          unsigned int count = 0;
+  14          unsigned char running = 0;
+  15          unsigned char tenth = 0;
+  16          unsigned char seconds = 0;
+  17          unsigned char minutes = 0;
+  18          
+  19          void lcd_cmd(unsigned char cmd)
+  20          {
+  21   1          RS = 0;
+  22   1          LCD = (cmd & 0xF0) | 0x08;
+  23   1          EN = 1;
+  24   1          EN = 0;
+  25   1      
+  26   1          LCD = ((cmd << 4) & 0xF0) | 0x08;
+  27   1          EN = 1;
+  28   1          EN = 0;
+  29   1      }
+  30          
+  31          void lcd_data(unsigned char dat)
+  32          {
+  33   1          RS = 1;
+  34   1          LCD = (dat & 0xF0) | 0x09;
+  35   1          EN = 1;
+  36   1          EN = 0;
+  37   1      
+  38   1          LCD = ((dat << 4) & 0xF0) | 0x09;
+  39   1          EN = 1;
+  40   1          EN = 0;
+  41   1      }
+  42          
+  43          void lcd_init()
+  44          {
+  45   1          lcd_cmd(0x02);
+  46   1          lcd_cmd(0x28);
+  47   1          lcd_cmd(0x0C);
+  48   1          lcd_cmd(0x06);
+  49   1          lcd_cmd(0x01);
+  50   1      }
+  51          
+  52          void display()
+  53          {
+  54   1          unsigned char m, s, t;
+C51 COMPILER V9.60.7.0   DIGITAL_STOPWATCH                                                 12/01/2026 01:42:42 PAGE 2   
+
+  55   1      
+  56   1          m = minutes;
+  57   1          s = seconds;
+  58   1          t = tenth;
+  59   1      
+  60   1          lcd_cmd(0x80);
+  61   1      
+  62   1          lcd_data('0' + m / 10);
+  63   1          lcd_data('0' + m % 10);
+  64   1          lcd_data(':');
+  65   1      
+  66   1          lcd_data('0' + s / 10);
+  67   1          lcd_data('0' + s % 10);
+  68   1          lcd_data('.');
+  69   1      
+  70   1          lcd_data('0' + t);
+  71   1      }
+  72          
+  73          void timer0_init()
+  74          {
+  75   1          TMOD = 0x01;
+  76   1      
+  77   1          // Approximately 10 ms at 11.0592 MHz
+  78   1          TH0 = 0xDC;
+  79   1          TL0 = 0x00;
+  80   1      
+  81   1          ET0 = 1;
+  82   1          EA = 1;
+  83   1          TR0 = 1;
+  84   1      }
+  85          
+  86          void timer0_ISR(void) interrupt 1
+  87          {
+  88   1          TH0 = 0xDC;
+  89   1          TL0 = 0x00;
+  90   1      
+  91   1          if(running)
+  92   1          {
+  93   2              count++;
+  94   2      
+  95   2              if(count >= 10)
+  96   2              {
+  97   3                  count = 0;
+  98   3                  tenth++;
+  99   3      
+ 100   3                  if(tenth >= 10)
+ 101   3                  {
+ 102   4                      tenth = 0;
+ 103   4                      seconds++;
+ 104   4      
+ 105   4                      if(seconds >= 60)
+ 106   4                      {
+ 107   5                          seconds = 0;
+ 108   5                          minutes++;
+ 109   5                      }
+ 110   4                  }
+ 111   3              }
+ 112   2          }
+ 113   1      }
+ 114          
+ 115          void main()
+ 116          {
+C51 COMPILER V9.60.7.0   DIGITAL_STOPWATCH                                                 12/01/2026 01:42:42 PAGE 3   
+
+ 117   1          lcd_init();
+ 118   1      
+ 119   1          timer0_init();
+ 120   1      
+ 121   1          while(1)
+ 122   1          {
+ 123   2              if(START == 0)
+ 124   2              {
+ 125   3                  running = 1;
+ 126   3              }
+ 127   2      
+ 128   2              if(STOP == 0)
+ 129   2              {
+ 130   3                  running = 0;
+ 131   3              }
+ 132   2      
+ 133   2              if(RESET == 0)
+ 134   2              {
+ 135   3                  running = 0;
+ 136   3                  count = 0;
+ 137   3                  tenth = 0;
+ 138   3                  seconds = 0;
+ 139   3                  minutes = 0;
+ 140   3              }
+ 141   2      
+ 142   2              display();
+ 143   2          }
+ 144   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    265    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      6    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
