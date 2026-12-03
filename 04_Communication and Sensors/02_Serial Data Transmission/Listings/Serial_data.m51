@@ -1,0 +1,138 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    12/04/2026  00:27:21  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE .\Objects\Serial_data.obj TO .\Objects\Serial_data PRINT (.\Listings\Serial_data.m51)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\Serial_data.obj (SERIAL_DATA)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C_STARTUP)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?CLDPTR)
+
+
+LINK MAP OF MODULE:  .\Objects\Serial_data (SERIAL_DATA)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0004H     UNIT         _DATA_GROUP_
+            IDATA   000CH     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     07FDH                  *** GAP ***
+            CODE    0800H     0038H     UNIT         ?PR?MAIN?SERIAL_DATA
+            CODE    0838H     001AH     UNIT         ?CO?SERIAL_DATA
+            CODE    0852H     0019H     UNIT         ?C?LIB_CODE
+            CODE    086BH     0013H     UNIT         ?PR?_SEND_STRING?SERIAL_DATA
+            CODE    087EH     000CH     UNIT         ?PR?UART_INIT?SERIAL_DATA
+            CODE    088AH     000CH     UNIT         ?C_C51STARTUP
+            CODE    0896H     0008H     UNIT         ?PR?_UART_TX?SERIAL_DATA
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\Serial_data (SERIAL_DATA)
+
+
+SEGMENT                                DATA_GROUP 
+  +--> CALLED SEGMENT                START    LENGTH
+----------------------------------------------------
+?C_C51STARTUP                        -----    -----
+  +--> ?PR?MAIN?SERIAL_DATA
+
+?PR?MAIN?SERIAL_DATA                 0008H    0004H
+  +--> ?PR?UART_INIT?SERIAL_DATA
+  +--> ?CO?SERIAL_DATA
+  +--> ?PR?_SEND_STRING?SERIAL_DATA
+
+?PR?_SEND_STRING?SERIAL_DATA         -----    -----
+  +--> ?PR?_UART_TX?SERIAL_DATA
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\Serial_data (SERIAL_DATA)
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  12/04/2026  00:27:21  PAGE 2
+
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        SERIAL_DATA
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  B:0098H.1       PUBLIC        TI
+  C:0800H         PUBLIC        main
+  D:0099H         PUBLIC        SBUF
+  C:087EH         PUBLIC        UART_Init
+  D:0098H         PUBLIC        SCON
+  D:0089H         PUBLIC        TMOD
+  D:008DH         PUBLIC        TH1
+  B:0088H.6       PUBLIC        TR1
+  C:086BH         PUBLIC        _Send_String
+  C:0896H         PUBLIC        _UART_Tx
+  -------         PROC          UART_INIT
+  C:087EH         LINE#         3
+  C:087EH         LINE#         4
+  C:087EH         LINE#         5
+  C:0881H         LINE#         6
+  C:0884H         LINE#         7
+  C:0887H         LINE#         8
+  C:0889H         LINE#         9
+  -------         ENDPROC       UART_INIT
+  -------         PROC          _UART_TX
+  D:0007H         SYMBOL        ch
+  C:0896H         LINE#         11
+  C:0896H         LINE#         12
+  C:0896H         LINE#         13
+  C:0898H         LINE#         15
+  C:089BH         LINE#         17
+  C:089DH         LINE#         18
+  -------         ENDPROC       _UART_TX
+  -------         PROC          _SEND_STRING
+  D:0001H         SYMBOL        str
+  C:086BH         LINE#         20
+  C:086BH         LINE#         21
+  C:086BH         LINE#         22
+  C:0871H         LINE#         23
+  C:0871H         LINE#         24
+  C:0874H         LINE#         25
+  C:087BH         LINE#         26
+  C:087DH         LINE#         27
+  -------         ENDPROC       _SEND_STRING
+  -------         PROC          MAIN
+  -------         DO            
+  D:0008H         SYMBOL        i
+  D:000AH         SYMBOL        j
+  -------         ENDDO         
+  C:0800H         LINE#         29
+  C:0800H         LINE#         30
+  C:0800H         LINE#         31
+  C:0803H         LINE#         33
+  C:0803H         LINE#         34
+  C:0803H         LINE#         35
+  C:080CH         LINE#         38
+  C:080CH         LINE#         41
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  12/04/2026  00:27:21  PAGE 3
+
+
+  C:0811H         LINE#         42
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        SERIAL_DATA
+
+  -------         MODULE        ?C?CLDPTR
+  C:0852H         PUBLIC        ?C?CLDPTR
+  -------         ENDMOD        ?C?CLDPTR
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0079H BYTE ( 5%) *
+******************************************************************************
+
+Program Size: data=13.0 xdata=0 code=161
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)
