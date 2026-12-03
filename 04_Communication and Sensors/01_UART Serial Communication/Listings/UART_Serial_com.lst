@@ -1,0 +1,64 @@
+C51 COMPILER V9.60.7.0   UART_SERIAL_COM                                                   12/04/2026 00:03:59 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE UART_SERIAL_COM
+OBJECT MODULE PLACED IN .\Objects\UART_Serial_com.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE 01_UART Serial Communication\UART_Serial_com.c OPTIMIZE(8,SPEED) BROWSE 
+                    -DEBUG OBJECTEXTEND PRINT(.\Listings\UART_Serial_com.lst) TABS(2) OBJECT(.\Objects\UART_Serial_com.obj)
+
+line level    source
+
+   1          #include <reg51.h>
+   2          
+   3          void UART_Init()
+   4          {
+   5   1          TMOD = 0x20;  // Timer 1, Mode 2
+   6   1          TH1 = 0xFD;   // 9600 baud at 11.0592 MHz
+   7   1          SCON = 0x50;  // UART Mode 1
+   8   1          TR1 = 1;      // Start Timer 1
+   9   1      }
+  10          
+  11          void UART_Tx(char ch)
+  12          {
+  13   1          SBUF = ch;
+  14   1          while(TI == 0);
+  15   1          TI = 0;
+  16   1      }
+  17          
+  18          char UART_Rx()
+  19          {
+  20   1          char ch;
+  21   1      
+  22   1          while(RI == 0);
+  23   1          ch = SBUF;
+  24   1          RI = 0;
+  25   1      
+  26   1          return ch;
+  27   1      }
+  28          
+  29          void main()
+  30          {
+  31   1          char received;
+  32   1      
+  33   1          UART_Init();
+  34   1      
+  35   1          while(1)
+  36   1          {
+  37   2              received = UART_Rx();
+  38   2              UART_Tx(received);
+  39   2          }
+  40   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     39    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
