@@ -1,0 +1,271 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    12/04/2026  23:39:11  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE .\Objects\Temperature Monitoring.obj TO .\Objects\Temperature Monitoring Using LM35 + ADC080
+>> 4 PRINT (.\Listings\Temperature Monitoring Using LM35 + ADC0804.m51)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\Temperature Monitoring.obj (TEMPERATURE_MONITORING)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C_STARTUP)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?CLDPTR)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?IMUL)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?UIDIV)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?SLCMP)
+
+
+LINK MAP OF MODULE:  .\Objects\Temperature Monitoring Using LM35 + ADC0804 (TEMPERATURE_MONITORING)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0003H     UNIT         ?DT?TEMPERATURE_MONITORING
+            DATA    000BH     0003H     UNIT         _DATA_GROUP_
+                    000EH     0012H                  *** GAP ***
+            BIT     0020H.0   0000H.1   UNIT         _BIT_GROUP_
+                    0020H.1   0000H.7                *** GAP ***
+            IDATA   0021H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     07FDH                  *** GAP ***
+            CODE    0800H     0096H     UNIT         ?C?LIB_CODE
+            CODE    0896H     004EH     UNIT         ?PR?MAIN?TEMPERATURE_MONITORING
+            CODE    08E4H     0036H     UNIT         ?PR?_LCD_WRITE?TEMPERATURE_MONITORING
+            CODE    091AH     0033H     UNIT         ?PR?ADC_READ?TEMPERATURE_MONITORING
+            CODE    094DH     0027H     UNIT         ?PR?LCD_INIT?TEMPERATURE_MONITORING
+            CODE    0974H     0025H     UNIT         ?PR?_LCD_STRING?TEMPERATURE_MONITORING
+            CODE    0999H     0024H     UNIT         ?PR?_LCD_NUMBER?TEMPERATURE_MONITORING
+            CODE    09BDH     0020H     UNIT         ?PR?_DELAY_MS?TEMPERATURE_MONITORING
+            CODE    09DDH     0015H     UNIT         ?PR?_LCD_DATA?TEMPERATURE_MONITORING
+            CODE    09F2H     0010H     UNIT         ?CO?TEMPERATURE_MONITORING
+            CODE    0A02H     000CH     UNIT         ?C_C51STARTUP
+            CODE    0A0EH     0005H     UNIT         ?PR?_LCD_COMMAND?TEMPERATURE_MONITORING
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\Temperature Monitoring Using LM35 + ADC0804 (TEMPERATURE_MONITORING)
+
+
+SEGMENT                                            BIT_GROUP          DATA_GROUP 
+  +--> CALLED SEGMENT                           START    LENGTH     START    LENGTH
+-----------------------------------------------------------------------------------
+?C_C51STARTUP                                   -----    -----      -----    -----
+  +--> ?PR?MAIN?TEMPERATURE_MONITORING
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  12/04/2026  23:39:11  PAGE 2
+
+
+
+?PR?MAIN?TEMPERATURE_MONITORING                 -----    -----      -----    -----
+  +--> ?PR?LCD_INIT?TEMPERATURE_MONITORING
+  +--> ?PR?ADC_READ?TEMPERATURE_MONITORING
+  +--> ?PR?_LCD_COMMAND?TEMPERATURE_MONITORING
+  +--> ?CO?TEMPERATURE_MONITORING
+  +--> ?PR?_LCD_STRING?TEMPERATURE_MONITORING
+  +--> ?PR?_LCD_NUMBER?TEMPERATURE_MONITORING
+  +--> ?PR?_DELAY_MS?TEMPERATURE_MONITORING
+
+?PR?LCD_INIT?TEMPERATURE_MONITORING             -----    -----      -----    -----
+  +--> ?PR?_DELAY_MS?TEMPERATURE_MONITORING
+  +--> ?PR?_LCD_COMMAND?TEMPERATURE_MONITORING
+
+?PR?_LCD_COMMAND?TEMPERATURE_MONITORING         -----    -----      -----    -----
+  +--> ?PR?_LCD_WRITE?TEMPERATURE_MONITORING
+
+?PR?_LCD_WRITE?TEMPERATURE_MONITORING           0020H.0  0000H.1    -----    -----
+  +--> ?PR?_DELAY_MS?TEMPERATURE_MONITORING
+
+?PR?ADC_READ?TEMPERATURE_MONITORING             -----    -----      -----    -----
+  +--> ?PR?_DELAY_MS?TEMPERATURE_MONITORING
+
+?PR?_LCD_STRING?TEMPERATURE_MONITORING          -----    -----      000BH    0003H
+  +--> ?PR?_LCD_DATA?TEMPERATURE_MONITORING
+
+?PR?_LCD_DATA?TEMPERATURE_MONITORING            -----    -----      -----    -----
+  +--> ?PR?_LCD_WRITE?TEMPERATURE_MONITORING
+
+?PR?_LCD_NUMBER?TEMPERATURE_MONITORING          -----    -----      000BH    0002H
+  +--> ?PR?_LCD_DATA?TEMPERATURE_MONITORING
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\Temperature Monitoring Using LM35 + ADC0804 (TEMPERATURE_MONITORING)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        TEMPERATURE_MONITORING
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  B:00A0H.1       PUBLIC        EN
+  C:0999H         PUBLIC        _LCD_Number
+  B:00A0H.0       PUBLIC        RS
+  C:0896H         PUBLIC        main
+  C:091AH         PUBLIC        ADC_Read
+  D:0008H         PUBLIC        adc_value
+  C:0974H         PUBLIC        _LCD_String
+  C:09EDH         PUBLIC        _LCD_Data
+  D:0009H         PUBLIC        temperature
+  B:00B0H.7       PUBLIC        ADC_RD
+  C:08E4H         PUBLIC        _LCD_Write
+  C:094DH         PUBLIC        LCD_Init
+  B:00B0H.6       PUBLIC        ADC_WR
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  12/04/2026  23:39:11  PAGE 3
+
+
+  C:09BDH         PUBLIC        _delay_ms
+  B:00B0H.2       PUBLIC        ADC_INTR
+  C:0A0EH         PUBLIC        _LCD_Command
+  -------         PROC          _DELAY_MS
+  D:0006H         SYMBOL        ms
+  -------         DO            
+  D:0004H         SYMBOL        i
+  D:0002H         SYMBOL        j
+  -------         ENDDO         
+  C:09BDH         LINE#         13
+  C:09BDH         LINE#         14
+  C:09BDH         LINE#         17
+  C:09C7H         LINE#         18
+  C:09DCH         LINE#         19
+  -------         ENDPROC       _DELAY_MS
+  -------         PROC          _LCD_WRITE
+  D:0001H         SYMBOL        value
+  B:0020H.0       SYMBOL        rs
+  C:08E4H         LINE#         21
+  C:08E6H         LINE#         22
+  C:08E6H         LINE#         23
+  C:08F1H         LINE#         24
+  C:08F5H         LINE#         25
+  C:08F7H         LINE#         26
+  C:08FEH         LINE#         27
+  C:0900H         LINE#         29
+  C:090CH         LINE#         30
+  C:0910H         LINE#         31
+  C:0912H         LINE#         32
+  C:0917H         LINE#         33
+  C:0919H         LINE#         34
+  -------         ENDPROC       _LCD_WRITE
+  -------         PROC          _LCD_COMMAND
+  D:0007H         SYMBOL        cmd
+  C:0A0EH         LINE#         36
+  C:0A0EH         LINE#         37
+  C:0A0EH         LINE#         38
+  -------         ENDPROC       _LCD_COMMAND
+  -------         PROC          L?0026
+  -------         ENDPROC       L?0026
+  -------         PROC          _LCD_DATA
+  D:0007H         SYMBOL        dat
+  C:09EDH         LINE#         41
+  C:09EDH         LINE#         42
+  C:09EDH         LINE#         43
+  -------         ENDPROC       _LCD_DATA
+  -------         PROC          LCD_INIT
+  C:094DH         LINE#         46
+  C:094DH         LINE#         47
+  C:094DH         LINE#         48
+  C:0954H         LINE#         50
+  C:0959H         LINE#         51
+  C:095EH         LINE#         52
+  C:0963H         LINE#         53
+  C:0968H         LINE#         54
+  C:096DH         LINE#         56
+  -------         ENDPROC       LCD_INIT
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  12/04/2026  23:39:11  PAGE 4
+
+
+  -------         PROC          _LCD_STRING
+  D:000BH         SYMBOL        str
+  C:0974H         LINE#         59
+  C:097AH         LINE#         60
+  C:097AH         LINE#         61
+  C:0985H         LINE#         62
+  C:0998H         LINE#         63
+  -------         ENDPROC       _LCD_STRING
+  -------         PROC          _LCD_NUMBER
+  D:000BH         SYMBOL        num
+  C:0999H         LINE#         65
+  C:099DH         LINE#         66
+  C:099DH         LINE#         67
+  C:09A2H         LINE#         68
+  C:09ABH         LINE#         69
+  -------         ENDPROC       _LCD_NUMBER
+  -------         PROC          ADC_READ
+  -------         DO            
+  D:0007H         SYMBOL        value
+  D:0082H         SYMBOL        timeout
+  -------         ENDDO         
+  C:091AH         LINE#         72
+  C:091AH         LINE#         73
+  C:091AH         LINE#         77
+  C:091CH         LINE#         78
+  C:091EH         LINE#         80
+  C:0920H         LINE#         81
+  C:0927H         LINE#         82
+  C:0929H         LINE#         84
+  C:092CH         LINE#         86
+  C:092FH         LINE#         87
+  C:092FH         LINE#         88
+  C:0930H         LINE#         90
+  C:0943H         LINE#         91
+  C:0946H         LINE#         92
+  C:0946H         LINE#         94
+  C:0948H         LINE#         95
+  C:094AH         LINE#         96
+  C:094CH         LINE#         98
+  C:094CH         LINE#         99
+  -------         ENDPROC       ADC_READ
+  -------         PROC          MAIN
+  C:0896H         LINE#         101
+  C:0896H         LINE#         102
+  C:0896H         LINE#         103
+  C:0899H         LINE#         105
+  C:089BH         LINE#         106
+  C:089DH         LINE#         108
+  C:08A0H         LINE#         110
+  C:08A0H         LINE#         111
+  C:08A0H         LINE#         112
+  C:08A5H         LINE#         115
+  C:08B8H         LINE#         117
+  C:08BDH         LINE#         118
+  C:08C6H         LINE#         120
+  C:08CBH         LINE#         121
+  C:08D2H         LINE#         122
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  12/04/2026  23:39:11  PAGE 5
+
+
+  C:08DBH         LINE#         124
+  C:08E2H         LINE#         125
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        TEMPERATURE_MONITORING
+
+  -------         MODULE        ?C?CLDPTR
+  C:0800H         PUBLIC        ?C?CLDPTR
+  -------         ENDMOD        ?C?CLDPTR
+
+  -------         MODULE        ?C?IMUL
+  C:0819H         PUBLIC        ?C?IMUL
+  -------         ENDMOD        ?C?IMUL
+
+  -------         MODULE        ?C?UIDIV
+  C:082BH         PUBLIC        ?C?UIDIV
+  -------         ENDMOD        ?C?UIDIV
+
+  -------         MODULE        ?C?SLCMP
+  C:0880H         PUBLIC        ?C?SLCMP
+  -------         ENDMOD        ?C?SLCMP
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0171H BYTE (18%) *
+******************************************************************************
+
+Program Size: data=15.1 xdata=0 code=534
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)
